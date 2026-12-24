@@ -3,8 +3,11 @@ import java.sql.*;
 import java.util.Properties;
 
 public class DBconnection{
-    public static void main(String[] args) {
+
+    public static Connection getConnection(){
+
         Properties props=new Properties();
+        Connection con=null;
         try {
             InputStream is= DBconnection.class.getResourceAsStream("mysqlDB.properties");
             if(is==null){
@@ -15,14 +18,16 @@ public class DBconnection{
             String user=props.getProperty("user");
             String password=props.getProperty("password");
 
-            Connection con= DriverManager.getConnection(url,user,password);
+            con= DriverManager.getConnection(url,user,password);
 
             //for testing the connectivity
-            System.err.println("Connection established successfully");
+            System.out.println("Connection established successfully");
 
             con.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        return con;
     }
 }
