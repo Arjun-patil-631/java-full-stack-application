@@ -1,2 +1,8 @@
 mysqlDB.properties
 .env
+*.class
+target/
+build/
+node_modules/
+.env
+.idea/
