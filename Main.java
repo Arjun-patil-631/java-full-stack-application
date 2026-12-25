@@ -26,7 +26,16 @@ public class Main {
         String dept = sc.nextLine();
 
         Student s = new Student(
-                rollNo, name, phone, year, email, dept
+                rollNo, name, email, phone, dept, year
         );
+  
+        /*testing purpose
+        Student s = new Student(
+                "25N81A6631", "Arjun", "arjun@gmail.com","8247706241", "AIML", 2
+        );
+        //checking whether the data inserts into DB or not
+        StudentController.addStudent(s);
+
+        */
     }
 }

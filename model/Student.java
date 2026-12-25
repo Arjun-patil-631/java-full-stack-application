@@ -10,8 +10,8 @@ public class Student {
     private String department;
 
     // Parameterized Constructor
-    public Student(String rollNo, String name, String phoneNo,
-                   int year, String email, String department) {
+    public Student(String rollNo, String name,String email, String phoneNo,
+                 String department,int year) {
 
         this.rollNo = rollNo;
         this.name = name;
