@@ -27,4 +27,23 @@ public class StudentController{
             e.printStackTrace();
         }
     }
+
+    public static void removeStudent(String rollNo){
+        String query="DELETE FROM STUDENTS WHERE student_id=?";
+        try(Connection con=DBconnection.getConnection();
+            PreparedStatement pst =con.prepareStatement(query)){
+            
+            pst.setString(1, rollNo);
+            int success=pst.executeUpdate();
+            if(success==1){
+                System.out.println("Student deleted successfully!");
+            }
+            else{
+                System.out.println("Error!");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
