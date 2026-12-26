@@ -1,8 +1,8 @@
 package controller;
 
+import db.DBconnection;
 import java.sql.*;
 import model.Student;
-import db.DBconnection;
 
 public class StudentController{
     public static void addStudent(Student s){
@@ -56,12 +56,12 @@ public class StudentController{
             if (rs.next()) {
 
                 Student s = new Student(
-                    rs.getString("rollno"),
+                    rs.getString("student_id"),
                     rs.getString("name"),
-                    rs.getString("phoneno"),
-                    rs.getInt("year"),
                     rs.getString("email"),
-                    rs.getString("dept")
+                    rs.getString("phoneno"),
+                    rs.getString("dept"),
+                    rs.getInt("year")
                 );
             return s;
         }
@@ -72,32 +72,29 @@ public class StudentController{
         return null;
     }
     
-    public static void updateStudent(String id){
-        String query="UPDATE students SET name=?, phoneno=?, email=?, dept=?, year=? WHERE student_id=?";
-        try(Connection con=DBconnection.getConnection();
-            PreparedStatement pst =con.prepareStatement(query)){
+   public static boolean updateStudent(Student student) {
 
-            Student student=getStudentById(id);
-            
-            pst.setString(1, student.getName());
-            pst.setString(2, student.getPhoneNo());
-            pst.setString(3, student.getEmail());
-            pst.setString(4, student.getDepartment());
-            pst.setInt(5, student.getYear());
+    String query = "UPDATE students SET name=?, phoneno=?, email=?, dept=?, year=? WHERE student_id=?";
 
-            int exe=pst.executeUpdate();
-            if(exe!=0){
-                System.out.println("Stuent updated successfully");
-            }else{
-                System.out.println("some error occured at updating");
-            }
-            
-        } catch (SQLException e) {
-            System.out.println("error in connecting to DB!");
-        } catch (NullPointerException ne){
-            System.out.println("No student Found with id try again!");
-        }
+    try (Connection con = DBconnection.getConnection();
+         PreparedStatement pst = con.prepareStatement(query)) {
+
+        pst.setString(1, student.getName());
+        pst.setString(2, student.getPhoneNo());
+        pst.setString(3, student.getEmail());
+        pst.setString(4, student.getDepartment());
+        pst.setInt(5, student.getYear());
+        pst.setString(6, student.getRollNo());
+
+        int rows = pst.executeUpdate();
+
+        return rows > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
     }
+}
 
 
 }
